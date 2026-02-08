@@ -1,0 +1,72 @@
+# Flight Delay Predictor Configuration
+
+# Data Collection Settings
+data_collection:
+  # Bounding box for flight tracking (lat_min, lat_max, lon_min, lon_max)
+  regions:
+    usa_east: [30, 50, -90, -70]  # US East Coast
+    usa_west: [30, 50, -125, -110]  # US West Coast
+    europe: [35, 70, -10, 40]  # Europe
+
+  # How often to collect data (seconds)
+  collection_interval: 60
+
+  # Major airports to track
+  airports:
+    - KJFK  # JFK New York
+    - KLAX  # LAX Los Angeles
+    - KORD  # O'Hare Chicago
+    - KATL  # Atlanta
+    - KDFW  # Dallas
+    - KSFO  # San Francisco
+    - KDEN  # Denver
+    - KLAS  # Las Vegas
+
+# Weather Settings
+weather:
+  # Weather collection interval (seconds)
+  update_interval: 300
+
+  # Major cities for weather tracking
+  cities:
+    - New York
+    - Los Angeles
+    - Chicago
+    - Atlanta
+    - Dallas
+    - San Francisco
+    - Denver
+    - Las Vegas
+
+# Model Settings
+model:
+  # Delay threshold (minutes)
+  delay_threshold: 15
+
+  # Features to use
+  features:
+    - altitude
+    - velocity
+    - vertical_rate
+    - hour
+    - day_of_week
+    - temperature
+    - wind_speed
+    - humidity
+    - pressure
+    - visibility
+
+  # Train/test split
+  test_size: 0.2
+
+  # Model parameters
+  random_state: 42
+
+# Database Settings
+database:
+  path: data/flight_data.db
+
+# Logging
+logging:
+  level: INFO
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
